@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>优化版网页Minecraft</title>
+    <link rel="stylesheet" href="styles/main.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+</head>
+<body>
+    <div id="gameContainer">
+        <div id="ui">
+            <div id="crosshair"></div>
+            <div id="hotbar"></div>
+            <div id="health"></div>
+            <div id="blockInfo">
+                正在看向: <span id="blockName">未知</span>
+            </div>
+            <div id="nightOverlay"></div>
+        </div>
+        
+        <div id="inventory">
+            <div id="inventory-title">物品栏</div>
+            <!-- 物品栏将通过JavaScript动态生成 -->
+        </div>
+        
+        <div id="crafting">
+            <div id="crafting-title">合成台 (2x2)</div>
+            <div class="crafting-grid">
+                <div class="crafting-slot" id="craft-slot-0"></div>
+                <div class="crafting-slot" id="craft-slot-1"></div>
+                <div class="crafting-slot" id="craft-slot-2"></div>
+                <div class="crafting-slot" id="craft-slot-3"></div>
+            </div>
+            <div style="text-align: center; margin: 15px 0; font-size: 20px;">→</div>
+            <div class="crafting-result" id="craft-result"></div>
+        </div>
+        
+        <div id="controls">
+            <h3>控制说明</h3>
+            <div class="control-item"><span class="key">WASD</span> 移动</div>
+            <div class="control-item"><span class="key">空格</span> 跳跃</div>
+            <div class="control-item"><span class="key">Shift</span> 潜行</div>
+            <div class="control-item"><span class="key">鼠标左键</span> 攻击/破坏</div>
+            <div class="control-item"><span class="key">鼠标右键</span> 放置/使用</div>
+            <div class="control-item"><span class="key">1-9</span> 切换快捷栏</div>
+            <div class="control-item"><span class="key">E</span> 打开背包</div>
+            <div class="control-item"><span class="key">ESC</span> 关闭背包/释放鼠标</div>
+            <div class="control-item"><span class="key">F</span> 切换日夜</div>
+            <div class="control-item"><span class="key">R</span> 重置世界</div>
+        </div>
+        
+        <div id="mobileControls">
+            <div class="mobile-control-group">
+                <div class="mobile-btn" id="jumpBtn">↑</div>
+                <div class="mobile-btn" id="sneakBtn">↓</div>
+            </div>
+            <div class="mobile-control-group">
+                <div class="mobile-joystick" id="moveJoystick">
+                    <div class="joystick-base"></div>
+                    <div class="joystick-handle"></div>
+                </div>
+            </div>
+            <div class="mobile-control-group">
+                <div class="mobile-btn" id="attackBtn">⚔</div>
+                <div class="mobile-btn" id="placeBtn">⬛</div>
+                <div class="mobile-btn" id="inventoryBtn">🎒</div>
+            </div>
+        </div>
+        
+        <div id="loadingScreen">
+            <div class="loader"></div>
+            <div id="loadingText">加载Minecraft...</div>
+            <div id="loadingProgress">
+                <div id="loadingBar"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 模块化脚本加载 -->
+    <script src="modules/TextureGenerator.js"></script>
+    <script src="modules/BlockSystem.js"></script>
+    <script src="modules/PlayerController.js"></script>
+    <script src="modules/WorldGenerator.js"></script>
+    <script src="modules/MonsterSystem.js"></script>
+    <script src="modules/InventorySystem.js"></script>
+    <script src="modules/UIManager.js"></script>
+    <script src="modules/GameEngine.js"></script>
+    <script src="main.js"></script>
+</body>
+</html>
